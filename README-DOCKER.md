@@ -5,6 +5,12 @@ e como acessá-lo de outros computadores. Não é necessário saber Node, npm,
 Supabase ou Cloudflare — o container já contém tudo o que precisa para servir
 a aplicação.
 
+> **Como este projeto foi compartilhado:** é o modelo **Docker Compose**
+> (arquivos `docker-compose.yml` + `Dockerfile` + código-fonte), **não** uma
+> imagem publicada no Docker Hub. Portanto **não existe** `docker pull` aqui:
+> você recebe a pasta e roda `docker compose up -d --build`. O repositório é
+> público, então não precisa de convite nem de login.
+
 ---
 
 ## 1. Pré-requisito
