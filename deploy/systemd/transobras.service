@@ -1,0 +1,31 @@
+# ============================================
+# TRANSOBRA — unit do systemd (TEMPLATE)
+# ============================================
+# Instalação:
+#   sudo sed -i 's|{{REPO_DIR}}|/home/transobra/transobras-plataforma-completa|g' \
+#     deploy/systemd/transobras.service
+#   sudo cp deploy/systemd/transobras.service /etc/systemd/system/transobras.service
+#   sudo systemctl daemon-reload
+#
+# O serviço só sobe se ~/.transobras-service.disabled NÃO existir.
+# Em 2026-12-16 o sistema está intencionalmente desativado.
+
+[Unit]
+Description=TransObra - Evolution API + tunel ngrok
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=transobra
+Environment=HOME=/home/transobra
+Environment=NGROK_DOMAIN=president-unbundle-quill.ngrok-free.dev
+ExecStart={{REPO_DIR}}/deploy/scripts/transobras-service.sh start
+ExecStop={{REPO_DIR}}/deploy/scripts/transobras-service.sh stop
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

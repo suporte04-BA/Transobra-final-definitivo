@@ -1,0 +1,45 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Variáveis de ambiente e segredos (NUNCA versionar)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+state/.state
+
+# Evolution API / infraestrutura
+evolution-api/.env
+deploy/ngrok/ngrok.yml
+
+# Logs, dados e backups locais
+logs/
+*.log
+*.log.*
+*.sqlite
+*.sqlite.*
+*.db
+*.db.*
+backups/
+data/
+uploads/
+anexos/
+*.tar.gz
+
+# Editores / SO
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Supabase
+supabase/.temp/

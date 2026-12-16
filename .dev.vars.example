@@ -1,0 +1,25 @@
+# ============================================
+# TRANSOBRA — segredos do Worker para `wrangler dev`
+# ============================================
+# Copie para .dev.vars (nunca versionado) ou configure no Cloudflare:
+#   wrangler secret put <NOME>
+# Veja docs/CONFIGURACAO.md.
+
+# Google Apps Script — provedor principal de e-mail
+GOOGLE_SCRIPT_URL=https://script.google.com/macros/s/<SCRIPT_ID>/exec
+GOOGLE_SCRIPT_API_KEY=<MESMO_VALOR_DE_GAS_CODE_UPDATE.js>
+
+# Provedores secundários de e-mail
+MAILEROO_API_KEY=<MAILEROO_API_KEY>
+RESEND_API_KEY=<RESEND_API_KEY>
+
+# Supabase (admin) — não confundir com a ANON key pública
+SUPABASE_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY>
+SUPABASE_JWT_SECRET=<JWT_SECRET_DO_SUPABASE>
+
+# Evolution API (WhatsApp)
+EVOLUTION_API_KEY=<CHAVE_DA_API_EVOLUTION>
+
+# Túnel HTTPS usado pelo Worker para falar com a Evolution API local
+# (declarado como var pública em wrangler.toml; repita aqui se quiser sobrepor)
+# EVOLUTION_API_URL=https://<SEU_TUNEL>.ngrok-free.dev

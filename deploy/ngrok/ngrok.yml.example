@@ -1,0 +1,12 @@
+# Modelo de configuração do ngrok (v2/v3)
+# Copie para ~/.config/ngrok/ngrok.yml e preencha o authtoken.
+# NUNCA versione o arquivo com o token real.
+
+version: "2"
+authtoken: <SEU_NGROK_AUTHTOKEN>
+
+tunnels:
+  transobra-evolution:
+    proto: http
+    addr: 8080
+    hostname: president-unbundle-quill.ngrok-free.dev
