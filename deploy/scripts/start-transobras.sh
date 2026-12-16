@@ -9,8 +9,13 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
-COMPOSE_DIR="$REPO_DIR/evolution-api"
+COMPOSE_DIR="${COMPOSE_DIR:-$REPO_DIR/evolution-api}"
 ENV_FILE="$COMPOSE_DIR/.env"
+
+# Compatível com Docker Compose v2 ("docker compose") e v1 ("docker-compose"),
+# com fallback para `docker start` quando o v1 falha ao recriar containers.
+# shellcheck source=lib-compose.sh
+source "$SCRIPT_DIR/lib-compose.sh"
 
 GREEN='\033[0;32m'; RED='\033[0;31m'; YELLOW='\033[1;33m'; NC='\033[0m'
 
@@ -36,7 +41,7 @@ echo "  $(date)"
 echo -e "==========================================${NC}"
 
 echo -e "${YELLOW}[1/4]${NC} Subindo containers..."
-(cd "$COMPOSE_DIR" && docker compose up -d)
+(cd "$COMPOSE_DIR" && compose_up)
 
 echo -e "${YELLOW}[2/4]${NC} Aguardando Evolution API..."
 for i in $(seq 1 30); do

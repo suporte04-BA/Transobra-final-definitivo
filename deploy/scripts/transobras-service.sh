@@ -7,7 +7,12 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+COMPOSE_DIR="${COMPOSE_DIR:-$REPO_DIR/evolution-api}"
 export HOME="${HOME:-/home/transobra}"
+
+# Compatível com Docker Compose v2/v1, com fallback para `docker start`.
+# shellcheck source=lib-compose.sh
+source "$SCRIPT_DIR/lib-compose.sh"
 export PATH="$HOME/.local/bin:$PATH"
 
 NGROK_DOMAIN="${NGROK_DOMAIN:-president-unbundle-quill.ngrok-free.dev}"
@@ -20,8 +25,8 @@ case "${1:-}" in
       echo "TransObra/Evolution desativado: inicialização automática bloqueada."
       exit 0
     fi
-    cd "$REPO_DIR/evolution-api"
-    /usr/bin/docker compose up -d
+    cd "$COMPOSE_DIR"
+    compose_up
     sleep 15
     pkill -9 ngrok 2>/dev/null || true
     sleep 1
@@ -31,8 +36,8 @@ case "${1:-}" in
     ;;
   stop)
     pkill -9 ngrok 2>/dev/null || true
-    cd "$REPO_DIR/evolution-api"
-    /usr/bin/docker compose stop
+    cd "$COMPOSE_DIR"
+    compose_stop
     ;;
   restart)
     "$0" stop

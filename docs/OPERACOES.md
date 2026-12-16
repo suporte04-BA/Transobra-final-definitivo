@@ -50,12 +50,22 @@ cd evolution-api && docker compose stop
 pkill -9 ngrok || true
 ```
 
+## Compatibilidade do Docker Compose
+
+Este servidor tem **docker-compose v1.29.2**, que falha ao recriar containers
+com o Docker Engine atual (`KeyError: 'ContainerConfig'`). Os scripts em
+`deploy/scripts/` detectam isso e usam `docker start` nos containers já
+existentes (via `lib-compose.sh`), preservando volumes e a sessão do WhatsApp.
+Se o domínio do túnel ou o `.env` mudar, instale o Compose v2
+(`docker compose version`) antes de recriar containers.
+
 ## Comandos úteis
 
 ```bash
-# containers
-docker compose -f evolution-api/docker-compose.yml ps
-docker compose -f evolution-api/docker-compose.yml logs -f api
+# containers (use o comando disponível no servidor)
+docker-compose -f evolution-api/docker-compose.yml ps
+docker-compose -f evolution-api/docker-compose.yml logs -f api
+# equivalente com Compose v2: docker compose -f ... ps
 docker exec evolution_redis redis-cli ping
 docker exec evolution_postgres pg_isready
 

@@ -10,7 +10,10 @@ API/SPA na Cloudflare e scripts de operação.
 > [`https://transobras.suporte04.workers.dev`](https://transobras.suporte04.workers.dev)
 > está **ativo e funcionando**, exatamente como antes. O stack local
 > (Evolution API + ngrok) está **parado por decisão explícita** — este
-> repositório não ativa nada no servidor.
+> repositório não ativa nada no servidor. Durante a auditoria o stack foi
+> subido, validado de ponta a ponta e parado novamente; o WhatsApp precisa de
+> re-emparelhamento via QR e o Apps Script de e-mail precisa ser reimplantado.
+> Relatório completo: [`docs/RELATORIO_AUDITORIA.md`](docs/RELATORIO_AUDITORIA.md).
 
 ---
 
