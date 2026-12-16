@@ -6,6 +6,8 @@ export const FIELD_PATTERNS = {
   contrato: [
     /CONTRATO\s*N[ºo°]\s*[:\s]+(\S+)/i,
     /^(\d{3,}\s*\/\s*\d{2,4})\s*$/,
+    /Numero\s*:\s*(\d{3,}\s*\/\s*\d{2,4})/i,
+    /Contrato\s*:\s*(\d{3,}\s*\/\s*\d{2,4})/i,
   ],
   endereco: [
     /Endere[çc]o\s*:\s*(.+)/i,
@@ -30,6 +32,7 @@ export const FIELD_PATTERNS = {
     /Locat[áa]rio\s*:\s*(.+)/i,
   ],
   cpfCnpj: [
+    /CPF\s*\/\s*CNPJ\s*:\s*([\d./-]+)/i,
     /CNPJ\s*:\s*([\d./-]+)/i,
     /CPF\s*:\s*([\d.-]+)/i,
   ],
@@ -49,6 +52,8 @@ export const FIELD_PATTERNS = {
   telefoneEntrega: [
     /Telefone\s+(?:do\s+local\s+de\s+(?:entrega|obra)|da\s+obra)\s*:\s*([\d\s().-]+)/i,
     /Fone\s+(?:do\s+local|da\s+obra)\s*:\s*([\d\s().-]+)/i,
+    /Telefone\s+Entrega\s*:\s*([\d\s().-]+)/i,
+    /Telefone\s+Entrega\s+([\d\s().-]+)/i,
   ],
   localEntrega: [
     /Local\s+(?:da\s+)?(?:entrega|obra)\s*:\s*(.+)/i,
@@ -102,4 +107,10 @@ export const SKIP_LINE_PATTERNS = [
   /CONTRATO\s*N/i,
   /\(\s*\)\s*\d+\s*[-–]/,
   /QUANTIDADE\s+FALTANTE/i,
+  // Rótulos soltos (sem valor) não são itens
+  /^(?:Numero|N[úu]mero|Cliente|CPF\/CNPJ|RG|Atendente|Telefone|Per[íi]odo|Valor Mensal|Valor Total|DADOS DO CONTRATO|DADOS DA ENTREGA|EQUIPAMENTOS|ITENS LOCADOS|ITENS LOCADOS\s*\[?)/i,
+  /^TOTAL\s+R\$/i,
+  /^\d{3,}\s*[/ ]\s*\d{2,4}$/,
+  /^FOTOS\s+(?:DA\s+)?(?:ENTREGA|RETIRADA)/i,
+  /^DECLARO/i,
 ];

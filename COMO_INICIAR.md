@@ -134,5 +134,18 @@ BASE_URL=http://192.168.0.94:2999 npm run test:smoke
 | `docker-compose up` falha | v1.29.2 incompatível | use `bash iniciar.sh` — ele usa `docker start` via `lib-compose.sh` |
 | ngrok 404 | túnel não iniciado | `bash deploy/scripts/start-ngrok.sh` |
 
-Relatórios: [`docs/RELATORIO_ATIVACAO.md`](docs/RELATORIO_ATIVACAO.md) e
+## Docker em outro servidor
+
+```bash
+docker compose up -d --build
+# acesso: http://<IP_DO_SERVIDOR>:2999
+```
+
+A imagem contém o SPA e o proxy `/api`; não contém segredos. Para WhatsApp no
+mesmo host, rode também `evolution-api/docker-compose.yml` e o túnel ngrok.
+Health check: `http://<IP>:2999/__local/health`.
+
+Relatórios e fluxos:
+[`docs/FLUXO_CONTRATO.md`](docs/FLUXO_CONTRATO.md),
+[`docs/RELATORIO_ATIVACAO.md`](docs/RELATORIO_ATIVACAO.md) e
 [`docs/RELATORIO_AUDITORIA.md`](docs/RELATORIO_AUDITORIA.md).

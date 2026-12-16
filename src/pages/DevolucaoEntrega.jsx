@@ -198,6 +198,36 @@ export default function DevolucaoEntrega() {
 
       const saved = await createDevolucao.mutateAsync(devolucao);
 
+      // WhatsApp: notificação de devolução (respeita o delay anti-spam).
+      try {
+        const comp = (comprovantes || []).find((c) => c.id === form.comprovanteId);
+        await new Promise((resolve) => setTimeout(resolve, 3500));
+        const res = await fetch('/api/whatsapp/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tipo: 'devolucao_registrada',
+            contrato_id: devolucao.contratoId || null,
+            comprovante_id: devolucao.comprovanteId || null,
+            contrato: {
+              numero: devolucao.numero,
+              cliente: devolucao.locatario || '',
+              telefoneEntrega: comp?.telefoneEntrega || comp?.telefone || form.telefone || '',
+            },
+            comprovante: {
+              locatario: devolucao.locatario || '',
+              tipoDocumento: 'devolucao',
+            },
+            signatario: { nome: devolucao.signatarioNome || '' },
+          }),
+        });
+        const wa = await res.json().catch(() => ({}));
+        if (wa.queued) toast.info('WhatsApp: devolução na fila.');
+        else if (wa.success) toast.success('WhatsApp: devolução enviada.');
+      } catch {
+        // notificação é best-effort
+      }
+
       // Update comprovante status
       try {
         await updateComprovante.mutateAsync({

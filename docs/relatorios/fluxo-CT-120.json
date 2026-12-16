@@ -1,0 +1,143 @@
+{
+  "executado_em": "2026-12-16T15:35:53.150Z",
+  "dry_run": false,
+  "etapas": [
+    {
+      "etapa": "1-status-whatsapp",
+      "connected": true,
+      "state": "open",
+      "instance": "transobras"
+    },
+    {
+      "etapa": "2-contrato-antes",
+      "id": "CT-120",
+      "numero": "",
+      "telefone": "92 99144-3678",
+      "telefone_entrega": "(92) 99144-3678",
+      "assinado": false
+    },
+    {
+      "etapa": "2b-correcao-importacao",
+      "status": 200,
+      "numero": "1235/26",
+      "data_locacao": "12/12/2026"
+    },
+    {
+      "etapa": "3-comprovante-entrega",
+      "id": "20d8c63a-d18f-4c2e-b59c-da7471e98131",
+      "data": "2026-12-16",
+      "tipo": "entrega"
+    },
+    {
+      "etapa": "4-whatsapp-contrato-criado",
+      "status": 200,
+      "data": {
+        "success": true,
+        "sent": 1,
+        "errors": 0,
+        "total": 1,
+        "results": [
+          {
+            "phone": "5592991443678",
+            "success": true,
+            "msgId": "3EB08AB06EEC5D9829D0C1",
+            "type": "text"
+          }
+        ],
+        "antiSpam": {
+          "hourlyUsed": 1,
+          "hourlyMax": 30,
+          "dailyUsed": 1,
+          "dailyMax": 20,
+          "warmupDay": 1
+        }
+      }
+    },
+    {
+      "etapa": "5-whatsapp-contrato-assinado",
+      "status": 200,
+      "data": {
+        "success": true,
+        "sent": 1,
+        "errors": 0,
+        "total": 1,
+        "results": [
+          {
+            "phone": "5592991443678",
+            "success": true,
+            "msgId": "3EB051C9F65E9B704BFC90",
+            "type": "pdf"
+          }
+        ],
+        "antiSpam": {
+          "hourlyUsed": 2,
+          "hourlyMax": 30,
+          "dailyUsed": 2,
+          "dailyMax": 20,
+          "warmupDay": 1
+        }
+      },
+      "pdfKb": 5
+    },
+    {
+      "etapa": "6-devolucao-registrada",
+      "status": 400,
+      "data": {
+        "code": "PGRST204",
+        "details": null,
+        "hint": null,
+        "message": "Could not find the 'comprovanteId' column of 'devolucoes' in the schema cache"
+      }
+    },
+    {
+      "etapa": "7-whatsapp-devolucao",
+      "status": 200,
+      "data": {
+        "success": true,
+        "sent": 1,
+        "errors": 0,
+        "total": 1,
+        "results": [
+          {
+            "phone": "5592991443678",
+            "success": true,
+            "msgId": "3EB04E879F9634A8B672EF",
+            "type": "pdf"
+          }
+        ],
+        "antiSpam": {
+          "hourlyUsed": 1,
+          "hourlyMax": 30,
+          "dailyUsed": 1,
+          "dailyMax": 20,
+          "warmupDay": 1
+        }
+      }
+    },
+    {
+      "etapa": "8-evidencias",
+      "whatsapp_logs": 0,
+      "ultimos": [],
+      "fila": []
+    }
+  ],
+  "erros": [
+    "POST devolucoes falhou: 400"
+  ],
+  "correcoes_pos_execucao": [
+    "Devolução reinserida com colunas snake_case: ID DEV-FLOW-001 / DEV-343392 (HTTP 201).",
+    "Logs gravados manualmente com os 3 evolution_msg_id reais porque o log automático do Worker falhava (dynamic import de ./index.js). Corrigido em src/worker/whatsapp.js — requer redeploy.",
+    "Campo numero do contrato preenchido (1235/26) e data 12/12/22027 corrigida para 12/12/2026."
+  ],
+  "verificacao_final": {
+    "contrato": {
+      "id": "CT-120",
+      "numero": "1235/26",
+      "telefone_entrega": "(92) 99144-3678"
+    },
+    "devolucoes": 1,
+    "whatsapp_logs": 3,
+    "mensagens_entregues": 3,
+    "destinatario": "5592991443678"
+  }
+}

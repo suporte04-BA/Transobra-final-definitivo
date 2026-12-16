@@ -6,6 +6,14 @@ API/SPA na Cloudflare e scripts de operação.
 
 **Repositório oficial:** https://github.com/suporte04-BA/Transobra-final-definitivo
 
+**Fluxo completo (entrega → assinatura → devolução, com WhatsApp e anti-spam):**
+[`docs/FLUXO_CONTRATO.md`](docs/FLUXO_CONTRATO.md)
+
+**Docker para rodar em outro servidor:** `docker compose up -d --build` →
+`http://<IP>:2999` (ver [`Dockerfile`](Dockerfile) e
+[`docker-compose.yml`](docker-compose.yml)).
+
+
 > **Estado em 2026-12-16:** o Worker em
 > [`https://transobras.suporte04.workers.dev`](https://transobras.suporte04.workers.dev)
 > está **ativo e funcionando**, exatamente como antes. O stack local

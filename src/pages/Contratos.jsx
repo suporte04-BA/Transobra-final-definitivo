@@ -50,9 +50,40 @@ export default function Contratos() {
   const handleSearch = () => setFilters(prev => ({ ...prev, search: searchInput }));
   const clearSearch = () => { setSearchInput(''); setFilters(prev => ({ ...prev, search: '' })); };
 
+  // Notificação de novo contrato (antes o sistema só avisava na assinatura).
+  const notifyContractCreated = async (ct) => {
+    try {
+      const res = await fetch('/api/whatsapp/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tipo: 'contrato_criado',
+          contrato_id: ct?.id || null,
+          contrato: {
+            numero: ct?.numero || '',
+            cliente: ct?.cliente || '',
+            cnpj: ct?.cnpj || '',
+            telefone: ct?.telefone || '',
+            telefoneEntrega: ct?.telefoneEntrega || ct?.telefone || '',
+            equipamentos: ct?.equipamentos || [],
+            inicio: ct?.inicio || '',
+            fim: ct?.fim || '',
+            valorMensal: ct?.valorMensal || 0,
+          },
+        }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (result.queued) toast.info('WhatsApp: contrato na fila (instância desconectada).');
+      else if (result.success) toast.success('WhatsApp: contrato enviado.');
+    } catch {
+      // A notificação não pode bloquear o cadastro do contrato.
+    }
+  };
+
   const handleCreate = async (data) => {
-    await createCt.mutateAsync(data);
+    const saved = await createCt.mutateAsync(data);
     toast.success('Contrato criado com sucesso!');
+    await notifyContractCreated(saved || data);
   };
 
   const handleUpdate = async (data) => {

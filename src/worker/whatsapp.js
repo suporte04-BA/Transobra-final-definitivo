@@ -223,17 +223,26 @@ export async function checkConnectionStatus(env) {
 
 export async function logWhatsAppMessage(env, data) {
   try {
-    const { supabaseRequest } = await import('./index.js');
-    await supabaseRequest(env, 'POST', '/whatsapp_logs', {
-      contrato_id: data.contrato_id || null,
-      comprovante_id: data.comprovante_id || null,
-      tipo: data.tipo,
-      destinatario: data.destinatario,
-      mensagem: data.mensagem,
-      evolution_msg_id: data.evolution_msg_id || null,
-      status: data.status || 'pendente',
-      erro_msg: data.erro_msg || null,
-      provider: 'evolution',
+    // Chamada direta: o dynamic import de ./index.js dentro do bundle do
+    // Worker falhava silenciosamente e nenhum log era gravado.
+    await fetch(`${env.SUPABASE_URL}/rest/v1/whatsapp_logs`, {
+      method: 'POST',
+      headers: {
+        apikey: env.SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${env.SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        contrato_id: data.contrato_id || null,
+        comprovante_id: data.comprovante_id || null,
+        tipo: data.tipo,
+        destinatario: data.destinatario,
+        mensagem: data.mensagem,
+        evolution_msg_id: data.evolution_msg_id || null,
+        status: data.status || 'pendente',
+        erro_msg: data.erro_msg || null,
+        provider: 'evolution',
+      }),
     });
   } catch {
     // Logging is best-effort

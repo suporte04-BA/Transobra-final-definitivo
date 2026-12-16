@@ -190,13 +190,16 @@ export function findLocalEntrega(lines) {
  * @returns {string}
  */
 export function findTelefoneEntrega(lines) {
-  // Pattern 1: "Telefone do local de entrega"
-  for (const line of lines) {
-    const m = line.match(FIELD_PATTERNS.telefoneEntrega[0]);
-    if (m && m[1]) return clean(m[1]);
+  // Percorre TODOS os padrões declarados (inclui "Telefone Entrega",
+  // "Telefone do local de entrega" e "Fone do local").
+  for (const pattern of FIELD_PATTERNS.telefoneEntrega) {
+    for (const line of lines) {
+      const m = line.match(pattern);
+      if (m && m[1]) return clean(m[1]);
+    }
   }
 
-  // Pattern 2: "Fone:" after "Local da obra"
+  // Fallback: "Fone:" depois de "Local da obra/entrega"
   let foundLocal = false;
   for (const line of lines) {
     if (/Local\s+(?:da\s+)?(?:entrega|obra)/i.test(line)) foundLocal = true;
@@ -204,12 +207,6 @@ export function findTelefoneEntrega(lines) {
       const m = line.match(/Fone\s*:\s*([\d\s().-]+)/i);
       if (m && m[1]) return clean(m[1]);
     }
-  }
-
-  // Pattern 3: "Fone do local"
-  for (const line of lines) {
-    const m = line.match(FIELD_PATTERNS.telefoneEntrega[1]);
-    if (m && m[1]) return clean(m[1]);
   }
 
   return '';
