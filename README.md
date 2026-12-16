@@ -7,6 +7,9 @@ API/SPA na Cloudflare e scripts de operação.
 **Guia exclusivo de acesso via Docker:** [`README-DOCKER.md`](README-DOCKER.md)
 (compose + imagem pronta, sem Docker Hub e sem build)
 
+**Imagem pronta para download (106 MB):**
+https://github.com/suporte04-BA/Transobra-final-definitivo/releases/download/v1.0.0-docker/transobras-plataforma.tar.gz
+
 **Repositório oficial:** https://github.com/suporte04-BA/Transobra-final-definitivo
 
 **Fluxo completo (entrega → assinatura → devolução, com WhatsApp e anti-spam):**

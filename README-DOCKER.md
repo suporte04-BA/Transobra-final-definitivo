@@ -60,14 +60,17 @@ Baixe do repositório público (sem login, sem convite):
 - `docker-compose.imagem.yml`
 - `docker/transobras-plataforma.tar.gz` (106 MB)
 
-Link direto dos arquivos:
+**Links diretos:**
 
-```
-https://github.com/suporte04-BA/Transobra-final-definitivo
-```
+| Arquivo | Link |
+|---|---|
+| Imagem pronta (106 MB) | [`releases/download/v1.0.0-docker/transobras-plataforma.tar.gz`](https://github.com/suporte04-BA/Transobra-final-definitivo/releases/download/v1.0.0-docker/transobras-plataforma.tar.gz) |
+| Compose (só imagem) | [`docker-compose.imagem.yml`](https://raw.githubusercontent.com/suporte04-BA/Transobra-final-definitivo/main/docker-compose.imagem.yml) |
+| Repositório inteiro (ZIP) | [`archive/refs/heads/main.zip`](https://github.com/suporte04-BA/Transobra-final-definitivo/archive/refs/heads/main.zip) |
 
-*(O `.tar.gz` é grande demais para o GitHub exibir no navegador; baixe o
-repositório inteiro em ZIP ou use "Download raw"/`curl`.)*
+> O `.tar.gz` fica no **Release** (não no Git), porque tem 106 MB. O SHA-256
+> do arquivo publicado é `9987917c8851f8d8fa814704b5cfc69626912618e3076dd4cb45b5c4e28347d7`.
+> Se quiser conferir: `sha256sum transobras-plataforma.tar.gz`.
 
 ### 2.2 Carregar a imagem
 
@@ -277,8 +280,7 @@ PORT=4000 docker compose -f docker-compose.imagem.yml up -d
   ```bash
   UPSTREAM=https://seu-worker.example.workers.dev docker compose -f docker-compose.imagem.yml up -d
   ```
-- O `.tar.gz` (106 MB) está em `docker/` e **não é versionado no Git** — compartilhe por
-  Drive, OneDrive, WeTransfer, pendrive ou GitHub Releases. Para regerar:
+- O `.tar.gz` (106 MB) fica em `docker/` localmente e **não é versionado no Git** — está publicado no **Release** `v1.0.0-docker` para download. Para regerar:
   ```bash
   bash scripts/exportar-imagem-docker.sh
   ```
@@ -289,6 +291,10 @@ PORT=4000 docker compose -f docker-compose.imagem.yml up -d
 
 ```bash
 # FORMA 2 (recomendada — sem código-fonte)
+# 1. baixe a imagem (106 MB):
+#    https://github.com/suporte04-BA/Transobra-final-definitivo/releases/download/v1.0.0-docker/transobras-plataforma.tar.gz
+# 2. baixe o compose:
+#    https://raw.githubusercontent.com/suporte04-BA/Transobra-final-definitivo/main/docker-compose.imagem.yml
 docker load -i transobras-plataforma.tar.gz
 docker compose -f docker-compose.imagem.yml up -d
 # abrir em qualquer PC da rede: http://IP_DO_HOST:2999
