@@ -22,6 +22,7 @@ deploy/ngrok/ngrok.yml
 
 # Logs, dados e backups locais
 logs/
+.preview.pid
 *.log
 *.log.*
 *.sqlite

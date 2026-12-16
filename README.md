@@ -74,12 +74,22 @@ Documentação completa: [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
 
 ## Começo rápido
 
+**Guia completo de inicialização:** [`COMO_INICIAR.md`](COMO_INICIAR.md)
+(Windows: duplo clique em `iniciar.bat`; Linux: `bash iniciar.sh`).
+
 ```bash
 npm ci
 cp .env.example .env            # opcional: os defaults já funcionam
 npm run dev                     # frontend em http://localhost:5173
 npm run build                   # gera dist/
 npm run lint
+```
+
+Servidor local completo (SPA + proxy `/api`) na LAN:
+
+```bash
+npm run serve                   # 0.0.0.0:2999 -> http://192.168.0.94:2999
+npm run test:smoke              # validação ponta a ponta
 ```
 
 Worker local:

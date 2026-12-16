@@ -8,6 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "serve": "node server-preview.mjs",
+    "start": "npm run serve",
+    "test:smoke": "node scripts/smoke-test.mjs",
     "deploy:worker": "npm run build && npx wrangler deploy",
     "deploy:all": "npm run build && npx wrangler deploy",
     "logs": "npx wrangler tail transobras"
