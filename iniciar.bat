@@ -33,7 +33,12 @@ if exist "evolution-api\.env" (
   where docker >nul 2>nul
   if not errorlevel 1 (
     pushd evolution-api
-    docker-compose up -d
+    docker compose version >nul 2>nul
+    if not errorlevel 1 (
+      docker compose up -d
+    ) else (
+      docker-compose up -d
+    )
     popd
     echo      Evolution API iniciada
   ) else echo      AVISO - Docker nao encontrado; Evolution nao iniciada

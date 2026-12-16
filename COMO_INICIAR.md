@@ -93,6 +93,13 @@ BASE_URL=http://192.168.0.94:2999 npm run test:smoke
 npm run lint           # 0 erros (avisos herdados)
 npm run build          # gera dist/
 npm run test:smoke     # 11 verificações ponta a ponta
+npm run test:deep      # 18 verificações (local, proxy, Worker, Evolution, ngrok, Supabase)
+```
+
+Para o `test:deep` testar também a Evolution API local, passe a chave:
+
+```bash
+EVOLUTION_API_KEY=<chave do evolution-api/.env> npm run test:deep
 ```
 
 O smoke test valida: health local, SPA, fallback de rotas, asset principal,
@@ -127,4 +134,5 @@ BASE_URL=http://192.168.0.94:2999 npm run test:smoke
 | `docker-compose up` falha | v1.29.2 incompatível | use `bash iniciar.sh` — ele usa `docker start` via `lib-compose.sh` |
 | ngrok 404 | túnel não iniciado | `bash deploy/scripts/start-ngrok.sh` |
 
-Relatório completo da auditoria: [`docs/RELATORIO_AUDITORIA.md`](docs/RELATORIO_AUDITORIA.md).
+Relatórios: [`docs/RELATORIO_ATIVACAO.md`](docs/RELATORIO_ATIVACAO.md) e
+[`docs/RELATORIO_AUDITORIA.md`](docs/RELATORIO_AUDITORIA.md).

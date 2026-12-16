@@ -13,7 +13,8 @@ API/SPA na Cloudflare e scripts de operação.
 > repositório não ativa nada no servidor. Durante a auditoria o stack foi
 > subido, validado de ponta a ponta e parado novamente; o WhatsApp precisa de
 > re-emparelhamento via QR e o Apps Script de e-mail precisa ser reimplantado.
-> Relatório completo: [`docs/RELATORIO_AUDITORIA.md`](docs/RELATORIO_AUDITORIA.md).
+> Relatórios: [`docs/RELATORIO_ATIVACAO.md`](docs/RELATORIO_ATIVACAO.md) (ativação e testes) e
+> [`docs/RELATORIO_AUDITORIA.md`](docs/RELATORIO_AUDITORIA.md) (auditoria anterior).
 
 ---
 

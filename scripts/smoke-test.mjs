@@ -64,9 +64,24 @@ await request('SPA fallback (/rota/inexistente)', '/rota/inexistente', (res, tex
   ok: res.status === 200 && text.includes('id="root"'), detail: 'fallback não serviu index.html',
 }));
 
-await request('Asset JS principal', '/assets/index-BJK9gb4t.js', (res, text) => ({
-  ok: res.status === 200 && text.length > 1000, detail: 'asset ausente ou vazio',
-}));
+// Descobre o nome real do bundle a partir do index.html servido (o hash muda
+// entre o build local e a versão publicada na Cloudflare).
+let mainAsset = null;
+try {
+  const html = await fetch(BASE).then((r) => r.text());
+  mainAsset = html.match(/src="(\/assets\/index-[^"]+\.js)"/)?.[1] || null;
+} catch { /* o teste abaixo reportará a falha */ }
+
+if (!mainAsset) {
+  failed++;
+  console.log('  FAIL  Descoberta do asset principal: index.html sem /assets/index-*.js');
+} else {
+  await request(`Asset JS principal (${mainAsset})`, mainAsset, (res, text) => ({
+    ok: res.status === 200 && text.length > 10000
+      && (res.headers.get('content-type') || '').includes('javascript'),
+    detail: `content-type=${res.headers.get('content-type')}, bytes=${text.length}`,
+  }));
+}
 
 await request('HEAD /', '/', okStatus(200), { method: 'HEAD' });
 
