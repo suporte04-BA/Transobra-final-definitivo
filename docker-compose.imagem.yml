@@ -1,0 +1,29 @@
+# ============================================
+# TRANSOBRA — Compose APENAS com imagem pronta
+# ============================================
+# Use este arquivo quando a imagem ja foi carregada
+# (docker load -i transobras-plataforma.tar.gz) e voce
+# NAO tem o codigo-fonte do projeto.
+#
+#   docker load -i transobras-plataforma.tar.gz
+#   docker compose -f docker-compose.imagem.yml up -d
+#
+# Quem TEM o codigo-fonte usa o docker-compose.yml normal.
+
+services:
+  transobras-web:
+    image: transobras-plataforma:latest
+    container_name: transobras-web
+    ports:
+      - "${PORT:-2999}:2999"
+    environment:
+      PORT: 2999
+      HOST: 0.0.0.0
+      UPSTREAM: ${UPSTREAM:-https://transobras.suporte04.workers.dev}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:2999/__local/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

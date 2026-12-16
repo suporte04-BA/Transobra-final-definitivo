@@ -20,6 +20,11 @@ state/.state
 evolution-api/.env
 deploy/ngrok/ngrok.yml
 
+# Imagens Docker exportadas (grande volume, nao versionar)
+docker/*.tar
+docker/*.tar.gz
+docker/*.img
+
 # Logs, dados e backups locais
 logs/
 .preview.pid

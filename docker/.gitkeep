@@ -1,0 +1,4 @@
+# Imagens Docker exportadas (grande volume, nao versionar)
+docker/*.tar
+docker/*.tar.gz
+docker/*.img

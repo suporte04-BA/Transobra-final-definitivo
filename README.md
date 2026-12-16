@@ -5,6 +5,7 @@ equipamentos, integração WhatsApp (Evolution API), camada de dados (Supabase),
 API/SPA na Cloudflare e scripts de operação.
 
 **Guia exclusivo de acesso via Docker:** [`README-DOCKER.md`](README-DOCKER.md)
+(compose + imagem pronta, sem Docker Hub e sem build)
 
 **Repositório oficial:** https://github.com/suporte04-BA/Transobra-final-definitivo
 

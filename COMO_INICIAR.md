@@ -21,6 +21,18 @@ completo rodando em **http://192.168.0.94:2999** (ou `localhost:2999`).
 
 ## Windows — 1 clique
 
+### Via Docker (recomendado — não precisa de Node)
+
+1. Instale o **Docker Desktop** (https://www.docker.com/products/docker-desktop/).
+2. Baixe/extraia este repositório.
+3. Dê **duplo clique em `INICIAR-DOCKER.bat`**.
+
+O `.bat` detecta o Docker, carrega a imagem de `docker\` (se presente), sobe o
+container e abre `http://localhost:2999`. Detalhes em
+[`README-DOCKER.md`](README-DOCKER.md).
+
+### Via Node (desenvolvimento)
+
 1. Instale **Node.js 20+** (https://nodejs.org) e, se quiser WhatsApp,
    **Docker Desktop** e **ngrok**.
 2. Baixe/extraia este repositório.
@@ -48,6 +60,23 @@ quiser, `docker-compose -f evolution-api\docker-compose.yml stop`.
 ---
 
 ## Linux / servidor
+
+### Via Docker (recomendado)
+
+```bash
+cd /home/transobra/transobras-plataforma-completa
+
+# carrega a imagem pronta (se existir) e sobe o container
+bash iniciar-docker.sh
+
+# ou manualmente
+docker load -i docker/transobras-plataforma.tar.gz
+docker compose -f docker-compose.imagem.yml up -d
+```
+
+Detalhes em [`README-DOCKER.md`](README-DOCKER.md).
+
+### Via Node + Evolution API local
 
 ```bash
 cd /home/transobra/transobras-plataforma-completa
