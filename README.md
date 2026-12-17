@@ -15,6 +15,9 @@ https://github.com/suporte04-BA/Transobra-final-definitivo/releases/download/v1.
 **Fluxo completo (entrega → assinatura → devolução, com WhatsApp e anti-spam):**
 [`docs/FLUXO_CONTRATO.md`](docs/FLUXO_CONTRATO.md)
 
+**Status dos serviços no servidor (fechados em 17/12/2026):**
+[`docs/STATUS_SERVICOS.md`](docs/STATUS_SERVICOS.md)
+
 **Docker para rodar em outro servidor:** `docker compose up -d --build` →
 `http://<IP>:2999` (ver [`Dockerfile`](Dockerfile) e
 [`docker-compose.yml`](docker-compose.yml)).
